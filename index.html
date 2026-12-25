@@ -1,0 +1,2630 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Archive</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Cormorant+Garamond:wght@400;500;600&family=Special+Elite&display=swap" rel="stylesheet">
+
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+    background:#eee5d5;
+    color:#28231f;
+    font-family:'Cormorant Garamond',serif;
+    padding:30px 15px;
+}
+
+.page {
+    max-width:1000px;
+    width:100%;
+    margin:auto;
+    background:#f8f2e8;
+    padding:55px;
+    border:1px solid #c9b99e;
+    box-shadow:0 5px 25px rgba(40,35,31,.12);
+    position:relative;
+}
+
+.top-line {
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+    flex-wrap:wrap;
+    font-family:'Special Elite',cursive;
+    font-size:11px;
+    letter-spacing:2px;
+    color:#873b35;
+    border-bottom:1px solid #bca98b;
+    padding-bottom:15px;
+}
+
+.moon { color:#a77c3c; font-size:18px; }
+.hero { text-align:center; padding:85px 15px 65px; }
+
+.edition {
+    font-family:'Special Elite',cursive;
+    color:#873b35;
+    font-size:12px;
+    letter-spacing:4px;
+    margin-bottom:25px;
+}
+
+h1 {
+    font-family:'Playfair Display',serif;
+    font-size:clamp(42px,8vw,75px);
+    font-weight:500;
+    line-height:1.1;
+    color:#28231f;
+}
+
+.subtitle {
+    font-size:22px;
+    font-style:italic;
+    color:#873b35;
+    margin-top:20px;
+}
+
+.little-star { color:#a77c3c; font-size:25px; margin-top:30px; }
+
+.introduction {
+    background:#eee5d5;
+    padding:35px;
+    margin-bottom:65px;
+    border-left:4px solid #873b35;
+    transform:rotate(-.5deg);
+}
+
+.introduction h2 {
+    font-family:'Playfair Display',serif;
+    font-size:28px;
+    margin-bottom:15px;
+}
+
+.introduction p { font-size:20px; line-height:1.7; }
+
+.section-title {
+    font-family:'Playfair Display',serif;
+    font-size:34px;
+    text-align:center;
+    margin-bottom:15px;
+}
+
+.section-subtitle {
+    text-align:center;
+    color:#873b35;
+    font-style:italic;
+    font-size:19px;
+    margin-bottom:35px;
+}
+
+.memories {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:25px;
+    margin-bottom:75px;
+}
+
+.memory {
+    background:white;
+    padding:12px 12px 25px;
+    box-shadow:0 4px 12px rgba(40,35,31,.15);
+    transform:rotate(-2deg);
+    transition:transform .3s ease;
+}
+
+.memory:nth-child(2) { transform:rotate(2deg); }
+.memory:nth-child(3) { transform:rotate(-1deg); }
+.memory:hover { transform:rotate(0deg) translateY(-6px); }
+
+.memory img {
+    width:100%;
+    height:220px;
+    object-fit:cover;
+    display:block;
+}
+
+.memory p {
+    font-family:'Special Elite',cursive;
+    text-align:center;
+    margin-top:18px;
+    color:#873b35;
+    font-size:13px;
+}
+
+/* LETTER */
+
+.letter-section {
+    text-align:center;
+    margin-bottom:75px;
+    padding:20px 10px;
+}
+
+.letter-section .section-subtitle { margin-bottom:40px; }
+
+.envelope-button {
+    background:none;
+    border:none;
+    cursor:pointer;
+    font-family:inherit;
+    display:inline-flex;
+    flex-direction:column;
+    align-items:center;
+    gap:18px;
+}
+
+.envelope {
+    width:220px;
+    height:145px;
+    background:#d7c3a4;
+    position:relative;
+    box-shadow:0 8px 18px rgba(40,35,31,.18);
+    transition:transform .3s ease;
+}
+
+.envelope-button:hover .envelope { transform:translateY(-6px); }
+
+.envelope::before {
+    content:"";
+    position:absolute;
+    inset:0;
+    background:#e8d7bb;
+    clip-path:polygon(0 0,50% 58%,100% 0);
+    z-index:3;
+    transition:transform .5s ease;
+    transform-origin:top;
+}
+
+.envelope::after {
+    content:"";
+    position:absolute;
+    inset:0;
+    background:#c4a77d;
+    clip-path:polygon(0 100%,50% 48%,100% 100%);
+    z-index:2;
+}
+
+.envelope-flap {
+    position:absolute;
+    inset:0;
+    background:#b58b55;
+    clip-path:polygon(0 0,100% 0,50% 55%);
+    z-index:4;
+    transform-origin:top;
+    transition:transform .5s ease;
+}
+
+.envelope-seal {
+    position:absolute;
+    top:48%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    width:38px;
+    height:38px;
+    border-radius:50%;
+    background:#873b35;
+    color:#f8f2e8;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:20px;
+    z-index:5;
+}
+
+.envelope-label {
+    font-family:'Special Elite',cursive;
+    font-size:12px;
+    letter-spacing:2px;
+    color:#873b35;
+}
+
+.envelope-button.opened .envelope-flap,
+.envelope-button.opened .envelope::before {
+    transform:rotateX(180deg);
+}
+
+.letter {
+    display:none;
+    max-width:650px;
+    margin:45px auto 0;
+    padding:45px;
+    background:#fffaf0;
+    border:1px solid #c9b99e;
+    box-shadow:0 8px 25px rgba(40,35,31,.12);
+    text-align:left;
+    animation:letterAppear .7s ease;
+}
+
+.letter.visible { display:block; }
+
+@keyframes letterAppear {
+    from { opacity:0; transform:translateY(25px); }
+    to { opacity:1; transform:translateY(0); }
+}
+
+.letter-top {
+    text-align:center;
+    font-family:'Special Elite',cursive;
+    color:#873b35;
+    font-size:11px;
+    letter-spacing:3px;
+    margin-bottom:30px;
+}
+
+.letter h2 {
+    font-family:'Playfair Display',serif;
+    font-size:32px;
+    margin-bottom:22px;
+    color:#873b35;
+}
+
+.letter p { font-size:20px; line-height:1.8; margin-bottom:18px; }
+
+.letter-signature {
+    text-align:right;
+    font-style:italic;
+    color:#873b35;
+    font-size:23px;
+    margin-top:30px;
+}
+
+.close-letter {
+    display:block;
+    margin:30px auto 0;
+    padding:12px 25px;
+    background:#873b35;
+    color:#fffaf0;
+    border:none;
+    font-family:'Special Elite',cursive;
+    font-size:11px;
+    letter-spacing:2px;
+    cursor:pointer;
+}
+
+/* BINGO */
+
+.bingo-section {
+    margin:20px 0 85px;
+    padding:55px 30px;
+    background:#eee5d5;
+    border:1px solid #c9b99e;
+    text-align:center;
+    position:relative;
+}
+
+.bingo-kicker {
+    font-family:'Special Elite',cursive;
+    font-size:11px;
+    letter-spacing:3px;
+    color:#873b35;
+    margin-bottom:15px;
+}
+
+.bingo-title {
+    font-family:'Playfair Display',serif;
+    font-size:clamp(32px,5vw,46px);
+    font-weight:500;
+    color:#28231f;
+    margin-bottom:10px;
+}
+
+.bingo-description {
+    font-size:19px;
+    font-style:italic;
+    color:#873b35;
+    margin-bottom:30px;
+}
+
+.bingo-paper {
+    max-width:620px;
+    margin:auto;
+    padding:22px;
+    background:#fffaf0;
+    border:1px solid #c9b99e;
+    box-shadow:0 7px 18px rgba(40,35,31,.12);
+    transform:rotate(-.4deg);
+}
+
+.bingo-top {
+    font-family:'Special Elite',cursive;
+    color:#873b35;
+    letter-spacing:5px;
+    font-size:clamp(19px,4vw,29px);
+    padding:5px 0 15px;
+    border-bottom:1px solid #c9b99e;
+    margin-bottom:15px;
+}
+
+.bingo-grid {
+    display:grid;
+    grid-template-columns:repeat(5,minmax(0,1fr));
+    gap:7px;
+}
+
+.bingo-square {
+    min-width:0;
+    aspect-ratio:1;
+    padding:5px;
+    border:1px solid #c9b99e;
+    background:#f4ecdf;
+    color:#40352c;
+    font-family:'Special Elite',cursive;
+    font-size:clamp(8px,1.5vw,12px);
+    line-height:1.35;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    cursor:pointer;
+    position:relative;
+    overflow:hidden;
+    transition:background .2s,color .2s,transform .2s;
+}
+
+.bingo-square:hover { background:#eadcc8; transform:scale(1.03); }
+
+.bingo-square.marked {
+    background:#873b35;
+    color:#fffaf0;
+    border-color:#873b35;
+}
+
+.bingo-square.marked::after {
+    content:"♡";
+    position:absolute;
+    font-family:'Cormorant Garamond',serif;
+    font-size:35px;
+    color:rgba(255,250,240,.28);
+    transform:rotate(-15deg);
+}
+
+.bingo-square.free-space {
+    background:#d7c3a4;
+    color:#873b35;
+    border-color:#bca98b;
+    cursor:default;
+}
+
+.bingo-square.free-space::after { content:none; }
+
+.bingo-square:focus-visible {
+    outline:3px solid #a77c3c;
+    outline-offset:2px;
+}
+
+.bingo-counter {
+    margin-top:20px;
+    font-family:'Special Elite',cursive;
+    font-size:11px;
+    letter-spacing:2px;
+    color:#873b35;
+}
+
+.bingo-progress {
+    width:100%;
+    height:5px;
+    background:#e5d8c4;
+    margin-top:12px;
+    overflow:hidden;
+}
+
+.bingo-progress-fill {
+    width:0%;
+    height:100%;
+    background:#873b35;
+    transition:width .3s ease;
+}
+
+.bingo-win {
+    display:none;
+    max-width:520px;
+    margin:25px auto 0;
+    padding:22px;
+    background:#873b35;
+    color:#fffaf0;
+    animation:letterAppear .5s ease;
+}
+
+.bingo-win.visible { display:block; }
+
+.bingo-win h3 {
+    font-family:'Playfair Display',serif;
+    font-size:29px;
+    font-weight:500;
+    margin-bottom:8px;
+}
+
+.bingo-win p { font-size:19px; line-height:1.5; }
+
+.bingo-reset {
+    margin-top:20px;
+    padding:12px 22px;
+    background:transparent;
+    border:1px solid #873b35;
+    color:#873b35;
+    font-family:'Special Elite',cursive;
+    font-size:10px;
+    letter-spacing:2px;
+    cursor:pointer;
+}
+
+.bingo-reset:hover { background:#873b35; color:#fffaf0; }
+
+.bingo-footnote {
+    margin-top:20px;
+    color:#756858;
+    font-size:16px;
+    font-style:italic;
+}
+
+/* THE MISSING PIECE */
+
+.puzzle-section {
+    margin:20px 0 85px;
+    padding:55px 25px;
+    background:#eee5d5;
+    border:1px solid #c9b99e;
+    text-align:center;
+}
+
+.puzzle-kicker {
+    font-family:'Special Elite',cursive;
+    color:#873b35;
+    font-size:11px;
+    letter-spacing:3px;
+    margin-bottom:15px;
+}
+
+.puzzle-title {
+    font-family:'Playfair Display',serif;
+    font-size:clamp(34px,5vw,46px);
+    font-weight:500;
+    margin-bottom:12px;
+}
+
+.puzzle-description {
+    font-size:19px;
+    font-style:italic;
+    color:#873b35;
+    margin-bottom:30px;
+}
+
+.puzzle-board {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:5px;
+    width:min(100%,420px);
+    aspect-ratio:1;
+    margin:auto;
+    padding:10px;
+    background:#fffaf0;
+    border:1px solid #c9b99e;
+    box-shadow:0 7px 18px rgba(40,35,31,.15);
+}
+
+.puzzle-piece {
+    position:relative;
+    border:1px solid rgba(255,255,255,.5);
+    padding:0;
+    appearance:none;
+    background-image:url("images/Snapchat-547906157.jpg");
+    background-size:300% 300%;
+    background-repeat:no-repeat;
+    cursor:pointer;
+    min-width:0;
+    aspect-ratio:1;
+    transition:transform .2s, opacity .2s;
+}
+
+.puzzle-piece:hover { transform:scale(.97); }
+
+.puzzle-piece.selected {
+    outline:4px solid #873b35;
+    outline-offset:-4px;
+    z-index:2;
+}
+
+.puzzle-controls { margin-top:25px; }
+
+.puzzle-button {
+    padding:13px 23px;
+    background:#873b35;
+    color:#fffaf0;
+    border:1px solid #873b35;
+    font-family:'Special Elite',cursive;
+    font-size:11px;
+    letter-spacing:2px;
+    cursor:pointer;
+}
+
+.puzzle-button:hover { background:#6c2d29; }
+
+.puzzle-instruction {
+    margin-top:18px;
+    color:#756858;
+    font-size:16px;
+    font-style:italic;
+}
+
+.puzzle-complete {
+    display:none;
+    max-width:520px;
+    margin:30px auto 0;
+    padding:28px 20px;
+    background:#873b35;
+    color:#fffaf0;
+    animation:letterAppear .7s ease;
+}
+
+.puzzle-complete.visible { display:block; }
+
+.puzzle-complete h3 {
+    font-family:'Playfair Display',serif;
+    font-size:29px;
+    font-weight:500;
+    margin-bottom:15px;
+}
+
+.puzzle-complete p {
+    font-size:20px;
+    line-height:1.7;
+}
+
+.puzzle-complete .puzzle-signature {
+    color:#e8d7bb;
+    font-style:italic;
+    margin-top:15px;
+}
+
+/* PLAYLIST */
+
+.playlist-section {
+    padding:75px 20px;
+    margin:20px 0 85px;
+    text-align:center;
+    background:#eee5d6;
+    border:1px solid #b9a58c;
+    position:relative;
+    overflow:hidden;
+}
+
+.playlist-number {
+    font-family:'Special Elite',cursive;
+    color:#963b40;
+    font-size:12px;
+    letter-spacing:4px;
+}
+
+.playlist-section h2 {
+    font-family:'Playfair Display',serif;
+    font-size:clamp(30px,5vw,48px);
+    color:#25201d;
+    margin:15px 0 8px;
+}
+
+.playlist-subtitle {
+    font-family:'Cormorant Garamond',serif;
+    font-size:21px;
+    font-style:italic;
+    color:#755b4c;
+    margin-bottom:35px;
+}
+
+.cassette-link {
+    display:block;
+    width:min(100%,390px);
+    margin:0 auto;
+    text-decoration:none;
+    cursor:pointer;
+    transition:transform .35s ease;
+}
+
+.cassette-link:hover {
+    transform:translateY(-8px) rotate(-2deg);
+}
+
+.cassette {
+    background:#963b40;
+    border:5px solid #6d292e;
+    border-radius:18px;
+    padding:22px 20px;
+    box-shadow:8px 10px 0 #c8b7a0;
+}
+
+.cassette-label {
+    background:#eadfc9;
+    border-radius:8px;
+    padding:17px 12px;
+    color:#29211e;
+    font-family:'Special Elite',cursive;
+}
+
+.cassette-label small {
+    display:block;
+    font-size:10px;
+    letter-spacing:3px;
+    margin-bottom:9px;
+}
+
+.cassette-label strong {
+    display:block;
+    font-family:'Playfair Display',serif;
+    font-size:21px;
+    font-weight:600;
+}
+
+.cassette-reels {
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:35px;
+    margin:22px 0 12px;
+}
+
+.cassette-reel {
+    width:65px;
+    height:65px;
+    flex-shrink:0;
+    border:7px solid #e5d8c4;
+    border-radius:50%;
+    background:
+        radial-gradient(circle,#963b40 0 5px,#e5d8c4 6px 9px,#963b40 10px 14px,#e5d8c4 15px 100%);
+}
+
+.cassette-window {
+    height:18px;
+    flex:1;
+    border-radius:20px;
+    background:#4a2929;
+    border:3px solid #e5d8c4;
+}
+
+.cassette-bottom {
+    font-family:'Special Elite',cursive;
+    color:#f1e5d4;
+    font-size:10px;
+    letter-spacing:3px;
+    margin-top:15px;
+}
+
+.playlist-caption {
+    font-family:'Cormorant Garamond',serif;
+    color:#5b493e;
+    font-size:19px;
+    line-height:1.6;
+    max-width:430px;
+    margin:30px auto 0;
+}
+
+.playlist-hint {
+    font-family:'Special Elite',cursive;
+    color:#963b40;
+    font-size:11px;
+    letter-spacing:2px;
+    margin-top:25px;
+}
+
+/* MOON */
+
+.moon-world {
+    position:relative;
+    overflow:hidden;
+    background:radial-gradient(ellipse at 50% 45%,#22232e 0%,#10111a 45%,#080910 100%);
+    color:#f5ead5;
+    margin:20px -25px 75px;
+    padding:85px 25px 90px;
+    text-align:center;
+    min-height:760px;
+    isolation:isolate;
+}
+
+.moon-world::before,.moon-world::after {
+    content:"✦";
+    position:absolute;
+    color:#d6c49e;
+    font-size:17px;
+    opacity:.65;
+}
+
+.moon-world::before { top:15%; left:15%; }
+.moon-world::after { top:28%; right:14%; font-size:12px; }
+
+.moon-heading {
+    font-family:'Special Elite',cursive;
+    letter-spacing:4px;
+    font-size:11px;
+    color:#c4a77d;
+    margin-bottom:20px;
+}
+
+.moon-title {
+    font-family:'Playfair Display',serif;
+    font-size:clamp(30px,5vw,46px);
+    font-weight:400;
+    color:#f5ead5;
+    margin-bottom:12px;
+}
+
+.moon-intro { font-size:19px; font-style:italic; color:#b9afaa; }
+
+.moon-stage {
+    height:350px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    perspective:900px;
+    margin:20px auto;
+    position:relative;
+}
+
+.moon-glow {
+    position:absolute;
+    width:290px;
+    height:290px;
+    border-radius:50%;
+    background:rgba(211,193,157,.13);
+    filter:blur(45px);
+    pointer-events:none;
+}
+
+.moon-sphere {
+    width:245px;
+    height:245px;
+    border-radius:50%;
+    position:relative;
+    cursor:grab;
+    touch-action:none;
+    user-select:none;
+    background:
+        radial-gradient(circle at 28% 25%,transparent 0 7%,rgba(70,65,61,.25) 8%,transparent 12%),
+        radial-gradient(circle at 67% 32%,rgba(70,65,61,.32) 0 4%,transparent 5%),
+        radial-gradient(circle at 43% 67%,rgba(70,65,61,.28) 0 8%,transparent 9%),
+        radial-gradient(circle at 74% 72%,rgba(70,65,61,.25) 0 6%,transparent 7%),
+        radial-gradient(circle at 30% 80%,rgba(70,65,61,.20) 0 3%,transparent 4%),
+        radial-gradient(circle at 50% 50%,#e7ddc9 0%,#bcb4a6 45%,#77736f 75%,#34343a 100%);
+    box-shadow:inset -32px -18px 45px rgba(0,0,0,.65),inset 15px 12px 35px rgba(255,255,255,.25),0 0 40px rgba(220,202,164,.12);
+    animation:moonFloat 5s ease-in-out infinite;
+    transform-style:preserve-3d;
+}
+
+.moon-sphere::before {
+    content:"";
+    position:absolute;
+    inset:0;
+    border-radius:50%;
+    background:
+        radial-gradient(ellipse at 35% 30%,rgba(255,255,255,.28),transparent 35%),
+        radial-gradient(circle at 20% 55%,rgba(80,75,69,.25) 0 5%,transparent 6%),
+        radial-gradient(circle at 65% 58%,rgba(70,65,61,.2) 0 8%,transparent 9%),
+        radial-gradient(circle at 48% 20%,rgba(70,65,61,.18) 0 4%,transparent 5%),
+        radial-gradient(circle at 80% 42%,rgba(70,65,61,.2) 0 5%,transparent 6%);
+}
+
+.moon-sphere::after {
+    content:"";
+    position:absolute;
+    inset:8px;
+    border-radius:50%;
+    border:1px solid rgba(255,255,255,.08);
+    box-shadow:inset 0 0 22px rgba(255,255,255,.08);
+}
+
+.moon-sphere:active { cursor:grabbing; }
+
+@keyframes moonFloat {
+    0%,100% { margin-top:0; }
+    50% { margin-top:-15px; }
+}
+
+.moon-instruction {
+    color:#b9afaa;
+    font-size:14px;
+    letter-spacing:1px;
+    margin-top:5px;
+    font-style:italic;
+}
+
+.moon-reveal-button {
+    margin-top:35px;
+    padding:14px 28px;
+    background:transparent;
+    border:1px solid #a98c60;
+    color:#e8d7bb;
+    font-family:'Special Elite',cursive;
+    font-size:11px;
+    letter-spacing:2px;
+    cursor:pointer;
+}
+
+.moon-reveal-button:hover { background:#d7c3a4; color:#10111a; }
+
+.moon-message {
+    max-width:550px;
+    margin:35px auto 0;
+    padding:0 10px;
+    opacity:0;
+    max-height:0;
+    overflow:hidden;
+    transition:opacity .8s,max-height .8s;
+}
+
+.moon-message.visible { opacity:1; max-height:300px; }
+
+.moon-message .main-message {
+    font-family:'Playfair Display',serif;
+    font-size:clamp(23px,4vw,32px);
+    line-height:1.5;
+    color:#f3e6d1;
+}
+
+.moon-message .second-message {
+    font-size:20px;
+    font-style:italic;
+    line-height:1.7;
+    color:#c4a77d;
+    margin-top:15px;
+}
+
+.moon-decoration { color:#a98c60; font-size:22px; margin-top:25px; }
+
+/* NOTE */
+
+.note {
+    background:#873b35;
+    color:#f8f2e8;
+    padding:50px 35px;
+    text-align:center;
+    margin-bottom:65px;
+}
+
+.note h2 {
+    font-family:'Playfair Display',serif;
+    font-size:32px;
+    margin-bottom:25px;
+}
+
+.note p { font-size:23px; line-height:1.7; }
+
+.quote {
+    text-align:center;
+    font-size:25px;
+    font-style:italic;
+    line-height:1.5;
+    max-width:650px;
+    margin:0 auto 65px;
+    color:#873b35;
+}
+
+/* GLOBE */
+
+.world-section {
+    position:relative;
+    overflow:hidden;
+    margin:0 -25px 65px;
+    padding:75px 25px 80px;
+    text-align:center;
+    color:#f5ead5;
+    background:radial-gradient(ellipse at center,#282735 0%,#14141e 55%,#090a10 100%);
+}
+
+.world-kicker {
+    font-family:'Special Elite',cursive;
+    color:#c4a77d;
+    font-size:11px;
+    letter-spacing:4px;
+    margin-bottom:20px;
+}
+
+.world-title {
+    font-family:'Playfair Display',serif;
+    font-weight:400;
+    font-size:clamp(32px,5vw,48px);
+    margin-bottom:15px;
+}
+
+.world-description {
+    color:#c9bda9;
+    font-size:20px;
+    font-style:italic;
+    line-height:1.6;
+    max-width:600px;
+    margin:0 auto;
+}
+
+.globe-wrap {
+    width:100%;
+    max-width:650px;
+    height:460px;
+    margin:20px auto 0;
+    position:relative;
+}
+
+#globeViz { width:100%; height:100%; cursor:grab; }
+#globeViz:active { cursor:grabbing; }
+
+.globe-loading {
+    position:absolute;
+    inset:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#d7c3a4;
+    font-style:italic;
+    font-size:18px;
+    pointer-events:none;
+    z-index:2;
+}
+
+.globe-loading.hidden { display:none; }
+
+.world-hint {
+    color:#b9afaa;
+    font-size:14px;
+    font-style:italic;
+    margin-top:-5px;
+}
+
+.country-result {
+    max-width:560px;
+    min-height:205px;
+    margin:35px auto 0;
+    padding:30px 25px;
+    background:rgba(248,242,232,.07);
+    border:1px solid rgba(196,167,125,.55);
+    backdrop-filter:blur(5px);
+}
+
+.country-label {
+    color:#c4a77d;
+    font-family:'Special Elite',cursive;
+    font-size:10px;
+    letter-spacing:3px;
+    margin-bottom:14px;
+}
+
+.country-name {
+    font-family:'Playfair Display',serif;
+    font-size:27px;
+    font-weight:400;
+    color:#f5ead5;
+    margin-bottom:15px;
+}
+
+.country-translation {
+    font-size:clamp(23px,4vw,34px);
+    line-height:1.5;
+    color:#e8d7bb;
+    margin-bottom:12px;
+}
+
+.country-translation.arabic {
+    direction:rtl;
+    font-size:clamp(27px,5vw,39px);
+    font-family:'Cormorant Garamond',serif;
+}
+
+.country-pronunciation {
+    font-size:16px;
+    color:#c4a77d;
+    font-style:italic;
+    margin-bottom:15px;
+}
+
+.country-meaning {
+    color:#d4c9b8;
+    font-size:17px;
+    line-height:1.6;
+}
+
+.country-extra {
+    border-top:1px solid rgba(196,167,125,.25);
+    margin-top:18px;
+    padding-top:15px;
+}
+
+.country-extra p {
+    font-size:18px;
+    color:#e8d7bb;
+    margin:10px 0;
+    line-height:1.5;
+}
+
+.country-extra strong {
+    display:block;
+    color:#c4a77d;
+    font-family:'Special Elite',cursive;
+    font-size:10px;
+    letter-spacing:1px;
+    margin-bottom:4px;
+}
+
+.country-extra .rtl { direction:rtl; font-size:23px; }
+
+.country-buttons {
+    display:flex;
+    justify-content:center;
+    gap:9px;
+    flex-wrap:wrap;
+    max-width:700px;
+    margin:25px auto 0;
+}
+
+.country-chip {
+    background:transparent;
+    border:1px solid rgba(196,167,125,.65);
+    color:#e8d7bb;
+    padding:10px 15px;
+    font-family:'Special Elite',cursive;
+    font-size:10px;
+    letter-spacing:1px;
+    cursor:pointer;
+    transition:.25s ease;
+}
+
+.country-chip:hover,.country-chip.active {
+    background:#873b35;
+    border-color:#873b35;
+    color:#fffaf0;
+}
+
+.world-ending {
+    max-width:590px;
+    margin:55px auto 0;
+    color:#f5ead5;
+}
+
+.world-ending .ending-star {
+    color:#c4a77d;
+    font-size:23px;
+    margin-bottom:20px;
+}
+
+.world-ending p {
+    font-family:'Playfair Display',serif;
+    font-size:clamp(23px,4vw,31px);
+    line-height:1.6;
+}
+
+.world-ending span {
+    display:block;
+    color:#c4a77d;
+    font-size:19px;
+    font-style:italic;
+    margin-top:18px;
+}
+
+.world-error {
+    display:none;
+    color:#e8d7bb;
+    font-size:15px;
+    font-style:italic;
+    padding:15px;
+}
+
+.world-error.visible { display:block; }
+
+/* RETRO STICKERS */
+
+.sticker-layer {
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:50;
+    overflow:hidden;
+}
+
+.archive-sticker {
+    position:absolute;
+    pointer-events:auto;
+    cursor:grab;
+    user-select:none;
+    touch-action:none;
+    font-size:35px;
+    filter:drop-shadow(2px 4px 2px rgba(40,35,31,.18));
+    transition:transform .2s;
+    animation:stickerFloat 4s ease-in-out infinite;
+}
+
+.archive-sticker:active {
+    cursor:grabbing;
+    animation:none;
+    transform:scale(1.15);
+}
+
+.archive-sticker.dragging {
+    animation:none;
+    z-index:100;
+    transform:scale(1.12) rotate(8deg);
+}
+
+.sticker-moon { top:16%; left:3%; }
+.sticker-diamond { top:40%; right:3%; animation-delay:.5s; }
+.sticker-saturn { top:70%; left:2%; animation-delay:1s; }
+.sticker-heart { top:84%; right:3%; animation-delay:1.5s; }
+.sticker-star { top:55%; left:3%; animation-delay:2s; }
+.sticker-cassette { top:25%; right:2%; animation-delay:2.5s; }
+
+@keyframes stickerFloat {
+    0%,100% { margin-top:0; }
+    50% { margin-top:-9px; }
+}
+
+/* SECRET NOTES */
+
+.secret-notes {
+    margin:20px 0 75px;
+    padding:50px 25px;
+    text-align:center;
+    background:#eee5d5;
+    border:1px solid #c9b99e;
+    position:relative;
+}
+
+.secret-notes-kicker {
+    color:#873b35;
+    font-family:'Special Elite',cursive;
+    font-size:11px;
+    letter-spacing:3px;
+    margin-bottom:15px;
+}
+
+.secret-notes h2 {
+    font-family:'Playfair Display',serif;
+    font-size:clamp(30px,5vw,43px);
+    font-weight:500;
+    margin-bottom:12px;
+}
+
+.secret-notes-intro {
+    color:#873b35;
+    font-style:italic;
+    font-size:19px;
+    margin-bottom:30px;
+}
+
+.note-buttons {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:13px;
+    max-width:650px;
+    margin:auto;
+}
+
+.secret-note-button {
+    padding:22px 10px;
+    min-height:100px;
+    background:#fffaf0;
+    border:1px solid #c9b99e;
+    color:#873b35;
+    cursor:pointer;
+    font-family:'Special Elite',cursive;
+    font-size:12px;
+    letter-spacing:2px;
+    box-shadow:3px 4px 0 #d7c3a4;
+    transition:transform .2s,background .2s;
+}
+
+.secret-note-button:hover {
+    background:#873b35;
+    color:#fffaf0;
+    transform:translateY(-5px) rotate(-1deg);
+}
+
+.secret-note-button span {
+    display:block;
+    font-size:25px;
+    margin-bottom:10px;
+}
+
+/* RETRO POPUP */
+
+.retro-popup {
+    display:none;
+    position:fixed;
+    inset:0;
+    z-index:200;
+    background:rgba(20,17,17,.65);
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+}
+
+.retro-popup.visible { display:flex; }
+
+.retro-window {
+    width:min(100%,440px);
+    background:#f8f2e8;
+    border:2px solid #873b35;
+    box-shadow:9px 10px 0 rgba(0,0,0,.2);
+    animation:letterAppear .3s ease;
+}
+
+.retro-titlebar {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+    padding:12px 15px;
+    background:#873b35;
+    color:#fffaf0;
+    font-family:'Special Elite',cursive;
+    font-size:11px;
+    letter-spacing:2px;
+}
+
+.retro-close {
+    background:transparent;
+    border:1px solid #fffaf0;
+    color:#fffaf0;
+    width:25px;
+    height:25px;
+    cursor:pointer;
+    font-size:15px;
+}
+
+.retro-content {
+    padding:35px 25px;
+    text-align:center;
+}
+
+.retro-icon {
+    font-size:38px;
+    margin-bottom:18px;
+}
+
+.retro-content p {
+    font-family:'Playfair Display',serif;
+    font-size:24px;
+    line-height:1.5;
+    color:#873b35;
+}
+
+.retro-action {
+    margin-top:25px;
+    padding:12px 22px;
+    background:#873b35;
+    color:#fffaf0;
+    border:none;
+    font-family:'Special Elite',cursive;
+    font-size:11px;
+    letter-spacing:2px;
+    cursor:pointer;
+}
+
+.system-alert {
+    display:block;
+    margin:35px auto 0;
+    padding:13px 20px;
+    background:#28231f;
+    color:#f8f2e8;
+    border:1px solid #a77c3c;
+    font-family:'Special Elite',cursive;
+    font-size:11px;
+    letter-spacing:2px;
+    cursor:pointer;
+}
+
+.system-alert:hover { background:#873b35; }
+
+footer {
+    text-align:center;
+    border-top:1px solid #bca98b;
+    padding-top:25px;
+    font-family:'Special Elite',cursive;
+    font-size:11px;
+    letter-spacing:3px;
+    color:#873b35;
+}
+
+footer p {
+    margin-top:12px;
+    letter-spacing:1px;
+    color:#756858;
+}
+
+@media(max-width:700px) {
+    body { padding:10px; }
+    .page { padding:25px 18px; }
+    .hero { padding:65px 5px 50px; }
+    .introduction { padding:25px; }
+    .memories {
+        grid-template-columns:1fr;
+        gap:30px;
+        max-width:400px;
+        margin-left:auto;
+        margin-right:auto;
+    }
+    .memory img { height:260px; }
+    .note { padding:35px 22px; }
+    .top-line { font-size:9px; }
+    .letter { padding:28px 22px; }
+    .letter h2 { font-size:27px; }
+    .letter p { font-size:18px; }
+    .envelope { width:190px; height:125px; }
+    .bingo-section { padding:40px 10px; }
+    .bingo-paper { padding:10px; }
+    .bingo-grid { gap:4px; }
+    .bingo-square { padding:3px; font-size:clamp(7px,2.1vw,10px); }
+    .puzzle-section { padding:40px 12px; }
+    .puzzle-board { gap:3px; padding:6px; }
+    .playlist-section { padding:55px 15px; }
+    .cassette { padding:16px; }
+    .moon-world {
+        margin-left:-18px;
+        margin-right:-18px;
+        padding:70px 15px;
+        min-height:720px;
+    }
+    .moon-stage { height:310px; }
+    .moon-sphere { width:215px; height:215px; }
+    .world-section {
+        margin-left:-18px;
+        margin-right:-18px;
+        padding:65px 13px;
+    }
+    .globe-wrap { height:350px; }
+    .country-result { padding:25px 15px; }
+    .country-chip { padding:9px 11px; font-size:9px; }
+
+    .note-buttons { grid-template-columns:repeat(2,1fr); }
+    .archive-sticker { font-size:25px; }
+    .sticker-moon { top:10%; left:1%; }
+    .sticker-diamond { top:35%; right:1%; }
+    .sticker-saturn { top:65%; left:1%; }
+    .sticker-heart { top:82%; right:1%; }
+    .sticker-star { top:52%; left:1%; }
+    .sticker-cassette { top:22%; right:1%; }
+}
+
+@media(pointer:fine) {
+    body { cursor:default; }
+    .cursor-sparkle {
+        position:fixed;
+        pointer-events:none;
+        z-index:9999;
+        color:#a77c3c;
+        font-size:15px;
+        animation:sparkleFade .7s ease-out forwards;
+    }
+}
+
+@keyframes sparkleFade {
+    0% { opacity:1; transform:scale(.5) rotate(0deg); }
+    100% { opacity:0; transform:scale(1.5) rotate(90deg) translateY(-15px); }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    *,*::before,*::after {
+        animation-duration:.01ms !important;
+        animation-iteration-count:1 !important;
+        scroll-behavior:auto !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- DRAGGABLE DECORATIONS -->
+
+<div class="sticker-layer" aria-label="Draggable decorations">
+    <div class="archive-sticker sticker-moon" title="Moon">☾</div>
+    <div class="archive-sticker sticker-diamond" title="Moonstone">💎</div>
+    <div class="archive-sticker sticker-saturn" title="Saturn">🪐</div>
+    <div class="archive-sticker sticker-heart" title="A little love">♡</div>
+    <div class="archive-sticker sticker-star" title="A little sparkle">✦</div>
+    <div class="archive-sticker sticker-cassette" title="Our soundtrack">📼</div>
+</div>
+
+<main class="page">
+
+<div class="top-line">
+    <span>OUR ARCHIVE</span>
+    <span class="moon">☾</span>
+    <span>EST. WITH LOVE · 2026</span>
+</div>
+
+<header class="hero">
+    <p class="edition">A SPECIAL EDITION · NO. 001</p>
+    <h1>The Art of<br>Being You.</h1>
+    <p class="subtitle">A little archive of my favourite human.</p>
+    <p class="little-star">✦ &nbsp; ☾ &nbsp; ✦</p>
+</header>
+
+<section class="introduction">
+    <h2>Dear Favourite Person,</h2>
+    <p>
+        This little corner of the internet is dedicated to you, our memories, the laughs,
+        the madness, and all the moments that make our memories
+        so special.
+    </p>
+</section>
+
+<section>
+    <h2 class="section-title" id="memories">A Collection of Moments</h2>
+    <p class="section-subtitle">Little pieces of time I'd keep forever.</p>
+
+    <div class="memories">
+        <div class="memory">
+            <img src="images/photo1.jpeg.jpg" alt="Our first memory">
+            <p>Memory No. 01</p>
+        </div>
+        <div class="memory">
+            <img src="images/IMG-20260214-WA0025.jpg" alt="Our second memory">
+            <p>Memory No. 02</p>
+        </div>
+        <div class="memory">
+            <img src="images/IMG-20260530-WA0091.jpg" alt="Our third memory">
+            <p>Memory No. 03</p>
+        </div>
+    </div>
+</section>
+
+<section class="letter-section">
+    <h2 class="section-title">A Letter For You</h2>
+    <p class="section-subtitle">Some things are better said on paper.</p>
+
+    <button class="envelope-button" id="envelopeButton" type="button"
+            aria-expanded="false" aria-controls="birthdayLetter">
+        <div class="envelope">
+            <div class="envelope-flap"></div>
+            <div class="envelope-seal">♡</div>
+        </div>
+        <span class="envelope-label">OPEN YOUR LETTER ✦</span>
+    </button>
+
+    <div class="letter" id="birthdayLetter" aria-hidden="true">
+        <div class="letter-top">A PERSONAL LETTER · WRITTEN WITH LOVE</div>
+        <h2>To the one who understands me most,</h2>
+
+        <p>As someone who's written so many birthday messages or letters, I don't think I know how to put the way you make me feel into words.</p>
+
+        <p>Everything about you makes me feel special and happy. No matter what we go through, no matter how many times we've argued, ghosted or been petty, it always makes our love and bond stronger than ever.</p>
+
+        <p>I never have to beg you to treat me well because you seem to treat me better than I treat myself. I never have to explain things to you because you understand me better than I understand myself.</p>
+
+        <p>I love everything about us, especially the way I can be myself. I can joke around sarcastically, but you'd never take it to heart. I love how I could tell you the worst thing, and you'd look at me like I was the moon or the sky in the nighttime.</p>
+
+        <p>I adore you, and I don't think there's a physical way of ever expressing it. There's never a doubt in my mind that you love me more.</p>
+
+        <p>I really hope to see you accomplish every dream. I love listening to you talk about them or plan your future. I hope you get through every hard time in life with ease because you're strong. And most of all, I hope I get to experience all of life's surprises with you.</p>
+
+        <p>Everything in life comes and goes, but not us—we're here to stay.</p>
+
+        <div class="letter-signature">Happy birthday, dear. ♡</div>
+<p>PS i love you loads</p>
+
+        <button class="close-letter" id="closeLetter" type="button">CLOSE LETTER ✦</button>
+    </div>
+</section>
+
+<section class="bingo-section" id="birthdayBingo">
+    <p class="bingo-kicker">A VERY IMPORTANT FRIENDSHIP DOCUMENT</p>
+    <h2 class="bingo-title">Birthday Bingo ♡</h2>
+    <p class="bingo-description">Five years of chaos. Twenty-five squares of lore.</p>
+
+    <div class="bingo-paper">
+        <div class="bingo-top">B I N G O</div>
+        <div class="bingo-grid" id="bingoGrid">
+            <button class="bingo-square" type="button">FAIRS VALID</button>
+            <button class="bingo-square" type="button">STICKERS OF ME</button>
+            <button class="bingo-square" type="button">MINOR CRASH OUT</button>
+            <button class="bingo-square" type="button">UNDER THE SAME MOON</button>
+            <button class="bingo-square" type="button">MOONSTONE</button>
+            <button class="bingo-square" type="button">GHOSTED AGAIN</button>
+            <button class="bingo-square" type="button">AVOIDANT 100%</button>
+            <button class="bingo-square" type="button">ALWAYS THERE</button>
+            <button class="bingo-square" type="button">1,000 SAVED SNAPS</button>
+            <button class="bingo-square" type="button">PERMANENTLY PISSED</button>
+            <button class="bingo-square" type="button">100+ MOVIES</button>
+            <button class="bingo-square" type="button">RUNNING FROM PEOPLE</button>
+            <button class="bingo-square" type="button">INSTA NOTES COMMUNICATION</button>
+            <button class="bingo-square free-space marked" type="button" aria-label="Free space, already marked">FREE SPACE ♡</button>
+            <button class="bingo-square" type="button">PROFESSIONAL RAGEBAIT</button>
+            <button class="bingo-square" type="button">PETTY ERA</button>
+            <button class="bingo-square" type="button">TT REPOSTS</button>
+            <button class="bingo-square" type="button">SSMALL FIGHTS</button>
+            <button class="bingo-square" type="button">LOTS OF COMMUNICATION</button>
+            <button class="bingo-square" type="button">STICKER SPAM</button>
+            <button class="bingo-square" type="button">MOON & MOONSTONE</button>
+            <button class="bingo-square" type="button">5 YEARS OF CHAOS</button>
+            <button class="bingo-square" type="button">SILENT TREATMENT</button>
+            <button class="bingo-square" type="button">STILL BEST FRIENDS</button>
+            <button class="bingo-square" type="button">ANOTHER CRASH OUT</button>
+        </div>
+
+        <p class="bingo-counter" id="bingoCounter" aria-live="polite">1 / 25 SQUARES MARKED ♡</p>
+        <div class="bingo-progress"><div class="bingo-progress-fill" id="bingoProgress"></div></div>
+    </div>
+
+    <div class="bingo-win" id="bingoWin" aria-live="polite">
+        <h3>BINGOOOO! ♡</h3>
+        <p>FIVE YEARS OF CHAOS, PETTINESS AND UNMATCHED ENERGY. STILL HERE. STILL US. ALWAYS UNDER THE SAME MOON. ☾</p>
+    </div>
+
+    <button class="bingo-reset" id="bingoReset" type="button">PLAY AGAIN ✦</button>
+    <p class="bingo-footnote">Tap a square to mark it. Complete a whole line to win. ♡</p>
+</section>
+
+<section class="puzzle-section" id="missingPiece">
+    <p class="puzzle-kicker">A LITTLE PIECE OF US</p>
+    <h2 class="puzzle-title">The Missing Piece</h2>
+    <p class="puzzle-description">Some things just fall into place. ♡</p>
+
+    <div class="puzzle-board" id="puzzleBoard"></div>
+
+    <div class="puzzle-controls">
+        <button class="puzzle-button" id="puzzleShuffle" type="button">
+            SHUFFLE THE PIECES ✦
+        </button>
+    </div>
+
+    <p class="puzzle-instruction">
+        Tap two pieces to swap them until the picture comes together.
+    </p>
+
+    <div class="puzzle-complete" id="puzzleComplete">
+        <h3>Every piece, back in place. ♡</h3>
+        <p>
+            Maybe we were never meant to have everything figured out.
+            Just meant to find our way back to each other.
+        </p>
+        <p class="puzzle-signature">
+            No matter how many times life rearranges the pieces,
+            somehow, we always find our way back. ☾
+        </p>
+    </div>
+</section>
+
+<section class="playlist-section" id="ourPlaylist">
+    <div class="playlist-number">05 — A LITTLE SOUNDTRACK</div>
+    <h2>The Soundtrack</h2>
+    <p class="playlist-subtitle">Our songs♡</p>
+
+    <a class="cassette-link"
+       href="https://open.spotify.com/playlist/2C3DFQCTo5m2abAlQ5amdV?si=dc212e2b41a544cd&pt=33cf61ea84cc22678e8610c83b103571"
+       target="_blank" rel="noopener noreferrer"
+       aria-label="Open our Spotify playlist">
+
+        <div class="cassette">
+            <div class="cassette-label">
+                <small>PERSONAL MIXTAPE · SIDE A</small>
+                <strong>Our songs</strong>
+                <small>MADE WITH LOVE ♡</small>
+            </div>
+            <div class="cassette-reels">
+                <div class="cassette-reel"></div>
+                <div class="cassette-window"></div>
+                <div class="cassette-reel"></div>
+            </div>
+            <div class="cassette-bottom">PLAY • REWIND • REPEAT</div>
+        </div>
+    </a>
+
+    <p class="playlist-caption">
+        Some emotions can't be expressed easily.
+        Sometimes, all it takes is a song
+        and we're great at that.
+    </p>
+    <div class="playlist-hint">↗ CLICK THE CASSETTE TO LISTEN</div>
+</section>
+
+<section class="moon-world">
+    <p class="moon-heading">A LITTLE PIECE OF OUR UNIVERSE</p>
+    <h2 class="moon-title">Under the Same Moon</h2>
+    <p class="moon-intro">For the nights when we're not in the same place.</p>
+
+    <div class="moon-stage">
+        <div class="moon-glow"></div>
+        <div class="moon-sphere" id="moonSphere" role="img" aria-label="A moon you can drag to rotate"></div>
+    </div>
+
+    <p class="moon-instruction">✧ Hold and drag the moon to turn it ✧</p>
+
+    <button class="moon-reveal-button" id="moonRevealButton" type="button"
+            aria-expanded="false" aria-controls="moonMessage">
+        A MESSAGE FOR YOU
+    </button>
+
+    <div class="moon-message" id="moonMessage" aria-hidden="true">
+        <p class="main-message">"No matter how far life takes us, we're still under the same moon."</p>
+        <p class="second-message">Whenever you miss me, just look at the moon, for I am too...</p>
+        <div class="moon-decoration">☾ &nbsp; ✦ &nbsp; ♡</div>
+    </div>
+</section>
+
+<section class="note">
+    <h2>A Little Note For You</h2>
+    <p>
+        I hope life is always gentle with you.
+        I hope you get everything you've ever wished for
+        and more. Thank you for being you, and thank you
+        for being there with me.
+    </p>
+</section>
+
+<section class="quote">
+    "If memories were photographs, I'd never run out
+    of film when it comes to you."
+</section>
+
+<!-- SECRET NOTES -->
+
+<section class="secret-notes" id="secretNotes">
+    <p class="secret-notes-kicker">PRIVATE CORRESPONDENCE · HANDLE WITH CARE</p>
+    <h2>Little Notes, Just Because ♡</h2>
+    <p class="secret-notes-intro">Six tiny reminders for whenever they're needed.</p>
+
+    <div class="note-buttons">
+        <button class="secret-note-button" type="button" data-note="0">
+            <span>✉</span>NOTE 01
+        </button>
+        <button class="secret-note-button" type="button" data-note="1">
+            <span>☾</span>NOTE 02
+        </button>
+        <button class="secret-note-button" type="button" data-note="2">
+            <span>♡</span>NOTE 03
+        </button>
+        <button class="secret-note-button" type="button" data-note="3">
+            <span>✦</span>NOTE 04
+        </button>
+        <button class="secret-note-button" type="button" data-note="4">
+            <span>💌</span>NOTE 05
+        </button>
+        <button class="secret-note-button" type="button" data-note="5">
+            <span>💎</span>NOTE 06
+        </button>
+    </div>
+
+    <button class="system-alert" id="friendshipAlert" type="button">
+        CLICK FOR A VERY IMPORTANT SYSTEM UPDATE
+    </button>
+</section>
+
+<!-- RETRO POPUP WINDOW -->
+
+<div class="retro-popup" id="retroPopup" role="dialog"
+     aria-modal="true" aria-labelledby="retroTitle">
+    <div class="retro-window">
+        <div class="retro-titlebar">
+            <span id="retroTitle">OUR ARCHIVE.EXE</span>
+            <button class="retro-close" id="retroClose" type="button"
+                    aria-label="Close popup">×</button>
+        </div>
+        <div class="retro-content">
+            <div class="retro-icon" id="retroIcon">♡</div>
+            <p id="retroMessage"></p>
+            <button class="retro-action" id="retroAction" type="button">
+                CLOSE WINDOW
+            </button>
+        </div>
+    </div>
+</div>
+
+<section class="world-section" id="worldSection">
+    <p class="world-kicker">THE FINAL CHAPTER · EVERYWHERE</p>
+    <h2 class="world-title">A World Between Us</h2>
+    <p class="world-description">
+        Different places. Different languages.
+        But wherever you are in this world,
+        I hope you always know...
+    </p>
+
+    <div class="globe-wrap">
+        <div class="globe-loading" id="globeLoading">Preparing our little world... ✦</div>
+        <div id="globeViz"></div>
+    </div>
+
+    <p class="world-hint">✧ Drag the globe. Click a country to discover its words. ✧</p>
+
+    <div class="country-result" aria-live="polite">
+        <p class="country-label">A MESSAGE FROM THIS PART OF THE WORLD</p>
+        <h3 class="country-name" id="countryName">Choose a country ♡</h3>
+        <p class="country-translation" id="countryTranslation">I'm always with you.</p>
+        <p class="country-pronunciation" id="countryPronunciation">Wherever life takes us.</p>
+        <p class="country-meaning" id="countryMeaning">Select a country on the globe to reveal a little message.</p>
+        <div class="country-extra" id="countryExtra"></div>
+    </div>
+
+    <div class="country-buttons" id="countryButtons"></div>
+
+    <div class="world-error" id="worldError">
+        The globe could not load. You can still use the country buttons above. ♡
+    </div>
+
+    <div class="world-ending">
+        <div class="ending-star">✦ &nbsp; ☾ &nbsp; ✦</div>
+        <p>Different countries, different languages, but one promise: I'm always with you.</p>
+        <span>No matter where in the world life takes us. ♡</span>
+    </div>
+</section>
+
+<footer>
+    MADE WITH LOVE · JUST FOR YOU
+    <p>OUR ARCHIVE © 2026</p>
+</footer>
+
+</main>
+
+<script>
+/* EXTERNAL LIBRARIES */
+
+function loadScript(url) {
+    return new Promise((resolve,reject)=>{
+        const script=document.createElement("script");
+        script.src=url;
+        script.onload=resolve;
+        script.onerror=()=>reject(new Error("Could not load "+url));
+        document.head.appendChild(script);
+    });
+}
+
+async function loadGlobeLibrary() {
+    if(typeof Globe==="function") return true;
+
+    const sources=[
+        "https://unpkg.com/globe.gl@2.41.12",
+        "https://cdn.jsdelivr.net/npm/globe.gl@2.41.12/dist/globe.gl.min.js",
+        "https://unpkg.com/globe.gl"
+    ];
+
+    for(const source of sources) {
+        try {
+            await loadScript(source);
+            if(typeof Globe==="function") return true;
+        } catch(error) {
+            console.warn("Globe CDN failed:",source);
+        }
+    }
+
+    throw new Error("All globe library sources failed.");
+}
+
+/* LETTER */
+
+const envelopeButton=document.getElementById("envelopeButton");
+const birthdayLetter=document.getElementById("birthdayLetter");
+const closeLetter=document.getElementById("closeLetter");
+
+envelopeButton.addEventListener("click",()=>{
+    envelopeButton.classList.add("opened");
+    birthdayLetter.classList.add("visible");
+    birthdayLetter.setAttribute("aria-hidden","false");
+    envelopeButton.setAttribute("aria-expanded","true");
+
+    setTimeout(()=>birthdayLetter.scrollIntoView({
+        behavior:"smooth",block:"center"
+    }),200);
+});
+
+closeLetter.addEventListener("click",()=>{
+    birthdayLetter.classList.remove("visible");
+    birthdayLetter.setAttribute("aria-hidden","true");
+    envelopeButton.classList.remove("opened");
+    envelopeButton.setAttribute("aria-expanded","false");
+    envelopeButton.scrollIntoView({behavior:"smooth",block:"center"});
+});
+
+/* BINGO */
+
+const bingoGrid=document.getElementById("bingoGrid");
+const bingoSquares=Array.from(bingoGrid.querySelectorAll(".bingo-square"));
+const bingoCounter=document.getElementById("bingoCounter");
+const bingoProgress=document.getElementById("bingoProgress");
+const bingoWin=document.getElementById("bingoWin");
+const bingoReset=document.getElementById("bingoReset");
+
+const freeSpaceIndex=13;
+const winningLines=[];
+
+for(let row=0;row<5;row++) {
+    winningLines.push(Array.from({length:5},(_,col)=>row*5+col));
+}
+for(let col=0;col<5;col++) {
+    winningLines.push(Array.from({length:5},(_,row)=>row*5+col));
+}
+winningLines.push([0,6,12,18,24],[4,8,12,16,20]);
+
+function updateBingo() {
+    const marked=bingoSquares.filter(s=>s.classList.contains("marked")).length;
+    bingoCounter.textContent=marked+" / 25 SQUARES MARKED ♡";
+    bingoProgress.style.width=(marked/25*100)+"%";
+
+    const hasWon=winningLines.some(line=>
+        line.every(index=>bingoSquares[index].classList.contains("marked"))
+    );
+
+    bingoWin.classList.toggle("visible",hasWon);
+    if(hasWon) bingoWin.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+
+bingoSquares.forEach((square,index)=>{
+    if(index===freeSpaceIndex) return;
+    square.addEventListener("click",()=>{
+        square.classList.toggle("marked");
+        updateBingo();
+    });
+});
+
+bingoReset.addEventListener("click",()=>{
+    bingoSquares.forEach((square,index)=>{
+        if(index!==freeSpaceIndex) square.classList.remove("marked");
+    });
+    bingoWin.classList.remove("visible");
+    updateBingo();
+    document.getElementById("birthdayBingo").scrollIntoView({
+        behavior:"smooth",block:"center"
+    });
+});
+
+updateBingo();
+
+/* THE MISSING PIECE PUZZLE */
+
+const puzzleBoard=document.getElementById("puzzleBoard");
+const puzzleShuffle=document.getElementById("puzzleShuffle");
+const puzzleComplete=document.getElementById("puzzleComplete");
+
+let puzzlePieces=[];
+let selectedPiece=null;
+
+function createPuzzle() {
+    puzzleBoard.innerHTML="";
+    puzzleComplete.classList.remove("visible");
+    selectedPiece=null;
+
+    puzzlePieces=[0,1,2,3,4,5,6,7,8];
+
+    do {
+        for(let i=puzzlePieces.length-1;i>0;i--) {
+            const j=Math.floor(Math.random()*(i+1));
+            [puzzlePieces[i],puzzlePieces[j]]=
+            [puzzlePieces[j],puzzlePieces[i]];
+        }
+    } while(puzzlePieces.every((piece,index)=>piece===index));
+
+    renderPuzzle();
+}
+
+function renderPuzzle() {
+    puzzleBoard.innerHTML="";
+
+    puzzlePieces.forEach((piece,index)=>{
+        const tile=document.createElement("button");
+
+        tile.type="button";
+        tile.className="puzzle-piece";
+
+        const row=Math.floor(piece/3);
+        const col=piece%3;
+
+        tile.style.backgroundPosition=
+            `${col*50}% ${row*50}%`;
+
+        tile.setAttribute("aria-label",`Puzzle piece ${piece+1}`);
+
+        if(selectedPiece===index) {
+            tile.classList.add("selected");
+        }
+
+        tile.addEventListener("click",()=>{
+            selectPuzzlePiece(index);
+        });
+
+        puzzleBoard.appendChild(tile);
+    });
+}
+
+function selectPuzzlePiece(index) {
+    if(selectedPiece===null) {
+        selectedPiece=index;
+        renderPuzzle();
+        return;
+    }
+
+    if(selectedPiece===index) {
+        selectedPiece=null;
+        renderPuzzle();
+        return;
+    }
+
+    [puzzlePieces[selectedPiece],puzzlePieces[index]]=
+    [puzzlePieces[index],puzzlePieces[selectedPiece]];
+
+    selectedPiece=null;
+    renderPuzzle();
+
+    const solved=puzzlePieces.every((piece,index)=>piece===index);
+
+    if(solved) {
+        puzzleComplete.classList.add("visible");
+
+        setTimeout(()=>{
+            puzzleComplete.scrollIntoView({
+                behavior:"smooth",
+                block:"center"
+            });
+        },200);
+    }
+}
+
+puzzleShuffle.addEventListener("click",createPuzzle);
+createPuzzle();
+
+/* MOON ROTATION */
+
+const moonSphere=document.getElementById("moonSphere");
+let isDragging=false,previousX=0,previousY=0,rotationX=0,rotationY=0;
+
+moonSphere.addEventListener("pointerdown",event=>{
+    isDragging=true;
+    previousX=event.clientX;
+    previousY=event.clientY;
+    moonSphere.setPointerCapture(event.pointerId);
+    moonSphere.style.animation="none";
+});
+
+moonSphere.addEventListener("pointermove",event=>{
+    if(!isDragging) return;
+    rotationY+=(event.clientX-previousX)*.8;
+    rotationX-=(event.clientY-previousY)*.8;
+    moonSphere.style.transform=`rotateX(${rotationX}deg) rotateY(${rotationY}deg)`;
+    previousX=event.clientX;
+    previousY=event.clientY;
+});
+
+function stopDragging(){isDragging=false;}
+moonSphere.addEventListener("pointerup",stopDragging);
+moonSphere.addEventListener("pointercancel",stopDragging);
+
+/* MOON MESSAGE */
+
+const moonRevealButton=document.getElementById("moonRevealButton");
+const moonMessage=document.getElementById("moonMessage");
+
+moonRevealButton.addEventListener("click",()=>{
+    const visible=moonMessage.classList.toggle("visible");
+    moonMessage.setAttribute("aria-hidden",String(!visible));
+    moonRevealButton.setAttribute("aria-expanded",String(visible));
+    moonRevealButton.textContent=visible?"HIDE YOUR MESSAGE":"A MESSAGE FOR YOU";
+});
+
+/* RETRO CURSOR SPARKLES */
+
+if(window.matchMedia("(pointer:fine)").matches) {
+    let lastSparkle=0;
+
+    document.addEventListener("mousemove",event=>{
+        const now=Date.now();
+        if(now-lastSparkle<45) return;
+        lastSparkle=now;
+
+        const sparkle=document.createElement("span");
+        sparkle.className="cursor-sparkle";
+        sparkle.textContent=Math.random()>.5?"✦":"·";
+        sparkle.style.left=event.clientX+"px";
+        sparkle.style.top=event.clientY+"px";
+
+        document.body.appendChild(sparkle);
+        setTimeout(()=>sparkle.remove(),700);
+    });
+}
+
+/* DRAGGABLE STICKERS */
+
+document.querySelectorAll(".archive-sticker").forEach(sticker=>{
+    let dragging=false;
+    let offsetX=0;
+    let offsetY=0;
+
+    sticker.addEventListener("pointerdown",event=>{
+        dragging=true;
+        sticker.classList.add("dragging");
+
+        const rect=sticker.getBoundingClientRect();
+        offsetX=event.clientX-rect.left;
+        offsetY=event.clientY-rect.top;
+
+        sticker.style.left=rect.left+"px";
+        sticker.style.top=rect.top+"px";
+        sticker.style.right="auto";
+
+        sticker.setPointerCapture(event.pointerId);
+        event.preventDefault();
+    });
+
+    sticker.addEventListener("pointermove",event=>{
+        if(!dragging) return;
+
+        const maxX=window.innerWidth-sticker.offsetWidth;
+        const maxY=window.innerHeight-sticker.offsetHeight;
+
+        sticker.style.left=Math.max(0,Math.min(maxX,event.clientX-offsetX))+"px";
+        sticker.style.top=Math.max(0,Math.min(maxY,event.clientY-offsetY))+"px";
+    });
+
+    function stopStickerDrag() {
+        dragging=false;
+        sticker.classList.remove("dragging");
+    }
+
+    sticker.addEventListener("pointerup",stopStickerDrag);
+    sticker.addEventListener("pointercancel",stopStickerDrag);
+});
+
+/* SECRET NOTES + RETRO POPUP */
+
+const secretNotes=[
+    "Reminder: you're not always right. I am.",
+    "If you ever forget how loved you are, remember that someone is looking at the same moon",
+    "Your daily dose of me. You're welcome.",
+    "I hope you never question whether you have someone in your corner.",
+    "Different forms, same little universe. I'll always be a part of you.",
+    "Wherever you go, a little piece of me goes with you. Your Moonstone, always."
+];
+
+const retroPopup=document.getElementById("retroPopup");
+const retroTitle=document.getElementById("retroTitle");
+const retroIcon=document.getElementById("retroIcon");
+const retroMessage=document.getElementById("retroMessage");
+const retroClose=document.getElementById("retroClose");
+const retroAction=document.getElementById("retroAction");
+
+function openRetroPopup(message,title="A LITTLE MESSAGE",icon="♡") {
+    retroTitle.textContent=title;
+    retroIcon.textContent=icon;
+    retroMessage.textContent=message;
+    retroPopup.classList.add("visible");
+    retroAction.textContent="CLOSE WINDOW";
+}
+
+function closeRetroPopup() {
+    retroPopup.classList.remove("visible");
+}
+
+document.querySelectorAll(".secret-note-button").forEach(button=>{
+    button.addEventListener("click",()=>{
+        const index=Number(button.dataset.note);
+        openRetroPopup(secretNotes[index],"NOTE "+String(index+1).padStart(2,"0"),"✉");
+    });
+});
+
+const friendshipAlerts=[
+    "SYSTEM NOTICE: Excessive best-friend attachment detected. No cure available.",
+    "STORAGE WARNING: 1,000 saved snaps. This friendship is taking up the entire device.",
+    "NEW REPORT: Another crash-out has been detected. Cause: probably something petty.",
+    "FRIENDSHIP STATUS: Five years of chaos. Still operational. Still iconic.",
+    "REMINDER: Moonstone is a permanent part of Moon's universe. This cannot be changed.",
+    "ERROR 404: A life without this friendship could not be found."
+];
+
+document.getElementById("friendshipAlert").addEventListener("click",()=>{
+    const message=friendshipAlerts[Math.floor(Math.random()*friendshipAlerts.length)];
+    openRetroPopup(message,"SYSTEM ALERT","⚠");
+});
+
+retroClose.addEventListener("click",closeRetroPopup);
+retroAction.addEventListener("click",closeRetroPopup);
+
+retroPopup.addEventListener("click",event=>{
+    if(event.target===retroPopup) closeRetroPopup();
+});
+
+document.addEventListener("keydown",event=>{
+    if(event.key==="Escape") closeRetroPopup();
+});
+
+/* LANGUAGE DATABASE */
+
+const languageRows = `
+United Kingdom|English (UK)|I'm always with you.
+France|French|Je serai toujours avec toi.
+Spain|Spanish|Siempre estaré contigo.
+Portugal|Portuguese|Estarei sempre contigo.
+Italy|Italian|Sarò sempre con te.
+Germany|German|Ich bin immer bei dir.
+Netherlands|Dutch|Ik ben altijd bij je.
+Luxembourg|Luxembourgish|Ech sinn ëmmer bei dir.
+Denmark|Danish|Jeg er altid hos dig.
+Sweden|Swedish|Jag är alltid med dig.
+Norway|Norwegian|Jeg er alltid med deg.
+Finland|Finnish|Olen aina kanssasi.
+Iceland|Icelandic|Ég er alltaf með þér.
+Ireland|Irish|Beidh mé i gcónaí leat.
+United Kingdom|Welsh|Byddaf gyda ti bob amser.
+United Kingdom|Scottish Gaelic|Bidh mi còmhla riut an-còmhnaidh.
+Greece|Greek|Θα είμαι πάντα μαζί σου.
+Albania|Albanian|Do të jem gjithmonë me ty.
+Romania|Romanian|Voi fi mereu alături de tine.
+Hungary|Hungarian|Mindig melletted leszek.
+Poland|Polish|Zawsze będę przy tobie.
+Czechia|Czech|Vždy budu s tebou.
+Slovakia|Slovak|Vždy budem s tebou.
+Slovenia|Slovenian|Vedno bom ob tebi.
+Croatia|Croatian|Uvijek ću biti uz tebe.
+Serbia|Serbian|Увек ћу бити уз тебе.
+Bosnia and Herzegovina|Bosnian|Uvijek ću biti uz tebe.
+Montenegro|Montenegrin|Uvijek ću biti uz tebe.
+Bulgaria|Bulgarian|Винаги ще бъда до теб.
+North Macedonia|Macedonian|Секогаш ќе бидам со тебе.
+Russia|Russian|Я всегда буду рядом с тобой.
+Ukraine|Ukrainian|Я завжди буду поруч із тобою.
+Belarus|Belarusian|Я заўсёды буду побач з табой.
+Lithuania|Lithuanian|Aš visada būsiu šalia tavęs.
+Latvia|Latvian|Es vienmēr būšu tev blakus.
+Estonia|Estonian|Ma olen alati sinuga.
+Malta|Maltese|Dejjem inkun miegħek.
+Spain|Basque|Beti egongo naiz zurekin.
+Andorra|Catalan|Sempre estaré amb tu.
+Spain|Galician|Sempre estarei contigo.
+
+Saudi Arabia|Arabic|سأكون معك دائمًا.
+Palestine|Arabic|سأكون معك دائمًا.
+Egypt|Egyptian Arabic|هفضل دايمًا معاك.
+Morocco|Darija|غنبقى ديما معاك.
+Morocco|Tamazight|Regional wording varies.
+Iran|Persian|من همیشه با تو هستم.
+Afghanistan|Dari|من همیشه با تو هستم.
+Afghanistan|Pashto|زه به تل ستا سره یم.
+Türkiye|Kurdish Kurmanji|Ez ê her tim bi te re bim.
+Iraq|Kurdish Sorani|من هەمیشە لەگەڵتم.
+Türkiye|Turkish|Her zaman senin yanında olacağım.
+Azerbaijan|Azerbaijani|Mən həmişə sənin yanında olacağam.
+Armenia|Armenian|Ես միշտ քեզ հետ կլինեմ։
+Georgia|Georgian|მე ყოველთვის შენთან ვიქნები.
+Kazakhstan|Kazakh|Мен әрқашан сенімен біргемін.
+Uzbekistan|Uzbek|Men doimo sen bilan bo‘laman.
+Kyrgyzstan|Kyrgyz|Мен ар дайым сенин жаныңда болом.
+Tajikistan|Tajik|Ман ҳамеша бо ту хоҳам буд.
+Turkmenistan|Turkmen|Men hemişe seniň bilen bolaryn.
+Mongolia|Mongolian|Би үргэлж чамтай хамт байх болно.
+
+India|Hindi|मैं हमेशा तुम्हारे साथ हूँ।
+Pakistan|Urdu|میں ہمیشہ تمہارے ساتھ ہوں۔
+Bangladesh|Bengali|আমি সবসময় তোমার পাশে আছি।
+India|Punjabi|ਮੈਂ ਹਮੇਸ਼ਾ ਤੇਰੇ ਨਾਲ ਹਾਂ।
+India|Gujarati|હું હંમેશા તારી સાથે છું.
+India|Marathi|मी नेहमी तुझ्यासोबत असेन.
+India|Tamil|நான் எப்போதும் உன்னுடன் இருப்பேன்.
+India|Telugu|నేను ఎప్పుడూ నీతోనే ఉంటాను.
+India|Kannada|ನಾನು ಯಾವಾಗಲೂ ನಿನ್ನ ಜೊತೆ ಇರುತ್ತೇನೆ.
+India|Malayalam|ഞാൻ എപ്പോഴും നിന്റെ കൂടെയുണ്ടാകും.
+India|Odia|ମୁଁ ସବୁବେଳେ ତୁମ ସହିତ ରହିବି।
+India|Assamese|মই সদায় তোমাৰ লগত থাকিম।
+Nepal|Nepali|म सधैं तिम्रो साथमा हुनेछु।
+Sri Lanka|Sinhala|මම හැමදාම ඔයා එක්ක ඉන්නම්.
+Maldives|Dhivehi|އަހަރެން އަބަދު ތިބާއާއެކު ވާނަން.
+India|Kashmiri|Regional wording varies.
+Pakistan|Sindhi|مان هميشه توسان گڏ آهيان.
+
+China|Mandarin Chinese|我会一直陪着你。
+Hong Kong|Cantonese|我會一直陪住你。
+Japan|Japanese|いつもあなたと一緒にいるよ。
+South Korea|Korean|나는 항상 네 곁에 있을게.
+China|Mongolian (Inner Mongolia)|Би үргэлж чамтай хамт байна.
+China|Tibetan|Regional wording varies.
+Myanmar|Burmese|မင်းနဲ့အတူ အမြဲရှိနေမယ်။
+Thailand|Thai|ฉันจะอยู่เคียงข้างคุณเสมอ
+Laos|Lao|ຂ້ອຍຈະຢູ່ກັບເຈົ້າສະເໝີ.
+Cambodia|Khmer|ខ្ញុំនឹងនៅក្បែរអ្នកជានិច្ច។
+Vietnam|Vietnamese|Tôi sẽ luôn ở bên bạn.
+Indonesia|Indonesian|Aku akan selalu bersamamu.
+Malaysia|Malay|Saya akan sentiasa bersamamu.
+Philippines|Filipino|Lagi akong nasa tabi mo.
+Philippines|Cebuano|Kanunay ko nga kuyog nimo.
+Indonesia|Javanese|Aku bakal tansah ana ing sisihmu.
+Indonesia|Sundanese|Abdi bakal salawasna sareng anjeun.
+Timor-Leste|Tetum|Hau sei sempre hamutuk ho.
+Papua New Guinea|Tok Pisin|Mi bai stap wantaim yu oltaim.
+
+Tanzania|Swahili|Nitakuwa pamoja nawe daima.
+Ethiopia|Amharic|ሁልጊዜ ከአንተ ጋር እሆናለሁ።
+Ethiopia|Oromo|Ani yeroo hunda si waliin nan ta'a.
+Somalia|Somali|Mar walba waan kula joogi doonaa.
+Nigeria|Hausa|Zan kasance tare da kai koyaushe.
+Nigeria|Yoruba|Èmi yóò máa wà pẹ̀lú rẹ nígbà gbogbo.
+Nigeria|Igbo|Aga m anọnyere gị mgbe niile.
+South Africa|Zulu|Ngiyohlala nginawe njalo.
+South Africa|Xhosa|Ndiya kuhlala ndinawe.
+South Africa|Afrikaans|Ek sal altyd by jou wees.
+Zimbabwe|Shona|Ndichagara ndiinemi nguva dzose.
+Zimbabwe|Ndebele|Ngizahlala ngilawe.
+Rwanda|Kinyarwanda|Nzahorana nawe iteka.
+Burundi|Kirundi|Nzokwama ndi kumwe nawe.
+DR Congo|Lingala|Nakozala ntango nyonso elongo na yo.
+Senegal|Wolof|Dinaa nekk ak yaw saa su nekk.
+Mali|Bambara|Ne bɛna to i fɛ tuma bɛɛ.
+Ghana|Akan/Twi|Mɛka wo ho daa.
+Ghana|Ewe|Mava kpli wò ɣesiaɣi.
+Ghana|Ga|Regional wording varies.
+West Africa|Fula|Miɗo waɗi e maa sahaa kala.
+Madagascar|Malagasy|Ho eo foana aho.
+Malawi|Chichewa|Ndidzakhala nawe nthawi zonse.
+Lesotho|Sesotho|Ke tla lula ke le haufi le uena.
+Botswana|Setswana|Ke tla nna ke na le wena.
+Eswatini|Swati|Ngiyawuhlala nginawe.
+South Africa|Northern Sotho|Ke tla dula ke le na wena.
+South Africa|Tsonga|Nita va na wena minkarhi hinkwayu.
+Uganda|Luganda|Nja kuba naawe bulijjo.
+Kenya|Luo|Abiro bedo kodi kinde duto.
+Djibouti|Afar|Regional wording varies.
+Eritrea|Tigrinya|ኩሉ ግዜ ምሳኻ ክኸውን እየ።
+Central African Republic|Sango|Mbi yeke na mo ngangu.
+DR Congo|Kikongo|Regional wording varies.
+Sierra Leone|Krio|A go always dey wit yu.
+Sierra Leone|Temne|Regional wording varies.
+Vanuatu|Bislama|Bambae mi stap wetem yu oltaem.
+
+New Zealand|Māori|Ka noho tonu ahau ki tō taha.
+Samoa|Samoan|O le a ou iai pea ma oe.
+Tonga|Tongan|Te u nofo maʻu pē mo koe.
+Fiji|Fijian|Au na dau tiko vata kei iko.
+United States|Hawaiian|E noho mau ana au me ʻoe.
+French Polynesia|Tahitian|E vai noa vau i pihai iho ia oe.
+Guam|Chamorro|Siempre hu guiya hao.
+Marshall Islands|Marshallese|Regional wording varies.
+Palau|Palauan|Regional wording varies.
+Kiribati|Kiribati|N na iai maiko n taai nako.
+Tuvalu|Tuvaluan|Au ka nofo pū mo koe i taimi katoa.
+Niue|Niuean|To nofo mau au mo koe.
+Chile|Rapa Nui|Regional wording varies.
+Lebanon|Lebanese Arabic|رح ضلّ حدّك دايمًا.
+Syria|Syrian Arabic|رح ضلّ جنبك دايمًا.
+Brazil|Brazilian Portuguese|Estarei sempre ao seu lado.
+Mexico|Mexican Spanish|Siempre estaré a tu lado.
+Argentina|Argentinian Spanish|Siempre voy a estar con vos.
+Colombia|Colombian Spanish|Siempre estaré contigo.
+Chile|Chilean Spanish|Siempre voy a estar contigo.
+Peru|Quechua|Regional wording varies.
+Bolivia|Aymara|Regional wording varies.
+Paraguay|Guaraní|Akóinte aime ne ndive.
+Haiti|Haitian Creole|M ap toujou avèk ou.
+Jamaica|Jamaican Patois|Mi wi always deh yah fi yuh.
+Aruba|Papiamento|Mi lo ta semper na bo banda.
+Greenland|Greenlandic|Regional wording varies.
+Faroe Islands|Faroese|Eg verði altíð hjá tær.
+International|Yiddish|איך וועל שטענדיק זײַן מיט דיר.
+International|Esperanto|Mi ĉiam estos kun vi.
+Italy|Latin|Semper tecum ero.
+India|Sanskrit|सदा तव सह भविष्यामि।
+Palestine|Classical Arabic|سأكون معك دائمًا.
+United Kingdom|Old English|Ic eom symle mid þe.
+United Kingdom|Cornish|Me a vydh pub prys gansos.
+France|Breton|Me a vo bepred ganeoc'h.
+France|Occitan|Serai totjorn amb tu.
+France|Corsican|Saraghju sempre cun tè.
+Italy|Sardinian|Sarò sempre cun tegus.
+Netherlands|Frisian|Ik sil altyd by dy wêze.
+Switzerland|Romansh|Jau vegn adina ad esser cun tai.
+Belgium|Flemish|Ik zal altijd bij je zijn.
+Switzerland|Swiss German|Ich bi immer bi dir.
+Germany|Bavarian|I bin oiwei bei dir.
+Austria|Austrian German|Ich werde immer bei dir sein.
+Belgium|Walloon|Dji serè todi avou twè.
+Spain|Aragonese|Siempre estaré con tú.
+Spain|Asturian|Siempre taré contigo.
+International|Ladino|Siempre estaré kontigo.
+Russia|Tatar|Мин һәрвакыт синең белән булам.
+Russia|Bashkir|Мин һәр ваҡыт һинең менән булам.
+Russia|Chechen|Regional wording varies.
+Georgia|Ossetian|Regional wording varies.
+China|Uyghur|مەن ھەمىشە سېنىڭ بىلەن بىللە بولىمەن.
+China|Tibetan Amdo|Regional wording varies.
+Laos|Hmong|Kuv yuav nrog koj nyob mus ib txhis.
+Myanmar|Karen|Regional wording varies.
+Indonesia|Acehnese|Regional wording varies.
+Indonesia|Minangkabau|Ambo akan selalu basamo ang.
+Indonesia|Balinese|Tiang jagi setata sareng ragane.
+Philippines|Ilocano|Kanayonak nga adda iti abaymo.
+Philippines|Waray|Aada ako pirme ha imo sapit.
+Philippines|Hiligaynon|Ara ako permi sa imo tupad.
+Philippines|Kapampangan|Atin ku palage keka.
+India|Mizo|Ka bulah ka awm reng ang.
+India|Manipuri/Meitei|ꯑꯩ ꯅꯪꯒꯥ ꯃꯇꯝ ꯄꯨꯝꯅꯃꯛꯇ ꯂꯩꯒꯅꯤ.
+India|Dogri|Regional wording varies.
+India|Bhojpuri|हम हमेशा तोहरे साथ रहब।
+India|Maithili|हम सदिखन अहाँक संग रहब।
+India|Konkani|हांव सदांच तुज्या वांगडा आसतलों.
+`;
+
+/* BUILD COUNTRY DATABASE */
+
+const languageMessages={};
+
+languageRows.trim().split("\n").forEach(row=>{
+    const parts=row.split("|");
+    if(parts.length<3) return;
+
+    const country=parts[0].trim();
+    const language=parts[1].trim();
+    const translation=parts.slice(2).join("|").trim();
+
+    if(!languageMessages[country]) languageMessages[country]=[];
+
+    languageMessages[country].push({
+        language,
+        translation,
+        rtl:/Arabic|Persian|Dari|Urdu|Sorani|Uyghur/.test(language) ||
+            /[\u0600-\u06FF]/.test(translation),
+        meaning:translation==="Regional wording varies."
+            ? "Regional wording varies."
+            : "I'm always with you."
+    });
+});
+
+/* COUNTRY NAME ALIASES */
+
+const countryAliases={
+    "United Kingdom":["UK","Britain","England","Scotland","Wales"],
+    "Türkiye":["Turkey"],
+    "Czechia":["Czech Republic"],
+    "North Macedonia":["Macedonia"],
+    "Bosnia and Herzegovina":["Bosnia"],
+    "DR Congo":["Democratic Republic of the Congo","Democratic Republic of Congo"],
+    "South Korea":["Republic of Korea","Korea, Republic of"],
+    "North Korea":["Korea, Democratic People's Republic of"],
+    "Palestine":["State of Palestine","Palestinian Territories"],
+    "Russia":["Russian Federation"],
+    "Iran":["Islamic Republic of Iran"],
+    "Laos":["Lao People's Democratic Republic"],
+    "Vietnam":["Viet Nam"],
+    "Moldova":["Republic of Moldova"],
+    "Syria":["Syrian Arab Republic"],
+    "Tanzania":["United Republic of Tanzania"],
+    "Bolivia":["Bolivia, Plurinational State of"],
+    "Venezuela":["Venezuela, Bolivarian Republic of"],
+    "Brunei":["Brunei Darussalam"],
+    "Micronesia":["Federated States of Micronesia"],
+    "Ivory Coast":["Côte d'Ivoire"],
+    "The Gambia":["Gambia"],
+    "Bahamas":["The Bahamas"],
+    "Congo":["Republic of the Congo"],
+    "United States":["United States of America","USA"]
+};
+
+function canonicalCountry(name) {
+    const clean=(name||"").trim();
+
+    for(const [canonical,aliases] of Object.entries(countryAliases)) {
+        if(canonical.toLowerCase()===clean.toLowerCase()) return canonical;
+        if(aliases.some(alias=>alias.toLowerCase()===clean.toLowerCase())) return canonical;
+    }
+
+    const found=Object.keys(languageMessages).find(
+        country=>country.toLowerCase()===clean.toLowerCase()
+    );
+
+    return found || clean;
+}
+
+/* COUNTRY CARD */
+
+const countryName=document.getElementById("countryName");
+const countryTranslation=document.getElementById("countryTranslation");
+const countryPronunciation=document.getElementById("countryPronunciation");
+const countryMeaning=document.getElementById("countryMeaning");
+const countryExtra=document.getElementById("countryExtra");
+const countryButtons=document.getElementById("countryButtons");
+const globeLoading=document.getElementById("globeLoading");
+const worldError=document.getElementById("worldError");
+
+function showCountry(country) {
+    const canonical=canonicalCountry(country);
+    const messages=languageMessages[canonical] || [];
+
+    countryName.textContent=canonical==="Palestine"
+        ? "Palestine 🇵🇸"
+        : canonical;
+
+    countryExtra.innerHTML="";
+
+    if(messages.length===0) {
+        countryTranslation.textContent="I'm always with you.";
+        countryTranslation.classList.remove("arabic");
+        countryPronunciation.textContent="A promise that needs no translation.";
+        countryMeaning.textContent="No matter where you are in the world, this message is yours. ♡";
+    } else {
+        const first=messages[0];
+
+        countryTranslation.textContent=first.translation;
+        countryTranslation.classList.toggle("arabic",first.rtl);
+        countryPronunciation.textContent=first.language;
+        countryMeaning.textContent=first.meaning;
+
+        messages.slice(1).forEach(message=>{
+            const item=document.createElement("div");
+            item.className="country-extra";
+
+            const language=document.createElement("strong");
+            language.textContent=message.language;
+
+            const phrase=document.createElement("p");
+            phrase.textContent=message.translation;
+
+            if(message.rtl) phrase.classList.add("rtl");
+
+            item.appendChild(language);
+            item.appendChild(phrase);
+            countryExtra.appendChild(item);
+        });
+    }
+
+    document.querySelectorAll(".country-chip").forEach(button=>{
+        button.classList.toggle("active",button.dataset.country===canonical);
+    });
+}
+
+/* COUNTRY BUTTONS */
+
+Object.keys(languageMessages).sort((a,b)=>a.localeCompare(b)).forEach(country=>{
+    const button=document.createElement("button");
+    button.type="button";
+    button.className="country-chip";
+    button.dataset.country=country;
+    button.textContent=country==="Palestine"?"PALESTINE ♡":country.toUpperCase();
+
+    button.addEventListener("click",()=>{
+        showCountry(country);
+        focusGlobeOnCountry(country);
+    });
+
+    countryButtons.appendChild(button);
+});
+
+/* CAMERA LOCATIONS */
+
+const countryCoordinates={
+    "Palestine":{lat:31.9,lng:35.2},
+    "United Kingdom":{lat:54,lng:-2},
+    "France":{lat:46.2,lng:2.2},
+    "Spain":{lat:40.4,lng:-3.7},
+    "Portugal":{lat:39.4,lng:-8.2},
+    "Nigeria":{lat:9.1,lng:8.7},
+    "Saudi Arabia":{lat:23.9,lng:45.1},
+    "Egypt":{lat:26.8,lng:30.8},
+    "Japan":{lat:36.2,lng:138.2},
+    "South Korea":{lat:36.5,lng:127.9},
+    "China":{lat:35.9,lng:104.2},
+    "India":{lat:20.6,lng:78.9},
+    "Brazil":{lat:-14.2,lng:-51.9},
+    "Australia":{lat:-25.2,lng:133.7},
+    "New Zealand":{lat:-40.9,lng:174.8},
+    "South Africa":{lat:-30.5,lng:22.9}
+};
+
+function focusGlobeOnCountry(country) {
+    if(!window.archiveGlobe) return;
+
+    const coords=countryCoordinates[country];
+
+    if(coords) {
+        window.archiveGlobe.pointOfView({
+            lat:coords.lat,
+            lng:coords.lng,
+            altitude:1.7
+        },1000);
+    }
+}
+
+/* GLOBE LOADER */
+
+async function createArchiveGlobe() {
+    try {
+        await loadGlobeLibrary();
+
+        const dataSources=[
+            "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_110m_admin_0_countries.geojson",
+            "https://raw.githubusercontent.com/datasets/geo-countries/master/data/countries.geojson"
+        ];
+
+        let geoData=null;
+
+        for(const url of dataSources) {
+            try {
+                const response=await fetch(url);
+                if(!response.ok) throw new Error("Country data request failed");
+                const data=await response.json();
+
+                if(data.features && data.features.length) {
+                    geoData=data;
+                    break;
+                }
+            } catch(error) {
+                console.warn("Country data source failed:",url,error);
+            }
+        }
+
+        if(!geoData) throw new Error("No country data could be loaded.");
+
+        const features=geoData.features.filter(feature=>{
+            const p=feature.properties||{};
+            const name=p.ADMIN||p.NAME||p.name||p.NAME_EN||"";
+            const code=p.ADM0_A3||p.ISO_A3||p.ISO_A3_EH||"";
+
+            if(code==="ISR" || name.toLowerCase()==="israel") return false;
+
+            return true;
+        });
+
+        const container=document.getElementById("globeViz");
+
+        const globe=Globe()(container)
+            .width(container.clientWidth || 600)
+            .height(container.clientHeight || 460)
+            .backgroundColor("rgba(0,0,0,0)")
+            .showAtmosphere(true)
+            .atmosphereColor("#bba77e")
+            .atmosphereAltitude(.18)
+            .globeImageUrl("https://unpkg.com/three-globe/example/img/earth-night.jpg")
+            .polygonsData(features)
+            .polygonCapColor(feature=>{
+                const p=feature.properties||{};
+                const name=p.ADMIN||p.NAME||p.name||p.NAME_EN||"";
+                return canonicalCountry(name)==="Palestine"
+                    ? "rgba(135,59,53,0.95)"
+                    : "rgba(174,145,104,0.22)";
+            })
+            .polygonSideColor(()=> "rgba(135,59,53,0.22)")
+            .polygonStrokeColor(feature=>{
+                const p=feature.properties||{};
+                const name=p.ADMIN||p.NAME||p.name||p.NAME_EN||"";
+                return canonicalCountry(name)==="Palestine"
+                    ? "#f0c58b"
+                    : "#c4a77d";
+            })
+            .polygonAltitude(feature=>{
+                const p=feature.properties||{};
+                const name=p.ADMIN||p.NAME||p.name||p.NAME_EN||"";
+
+                return canonicalCountry(name)==="Palestine" ? 0.012 : 0.006;
+            })
+            .onPolygonClick(feature=>{
+                const p=feature.properties||{};
+                const name=p.ADMIN||p.NAME||p.name||p.NAME_EN||"Somewhere in the world";
+                showCountry(canonicalCountry(name));
+            });
+
+        globe.controls().autoRotate=true;
+        globe.controls().autoRotateSpeed=.45;
+        globe.controls().enableDamping=true;
+
+        globe.pointOfView({lat:22,lng:15,altitude:2.4},0);
+
+        window.archiveGlobe=globe;
+
+        globeLoading.classList.add("hidden");
+
+        const resizeGlobe=()=>{
+            const width=container.clientWidth;
+            const height=container.clientHeight;
+
+            if(width && height) {
+                globe.width(width);
+                globe.height(height);
+            }
+        };
+
+        window.addEventListener("resize",resizeGlobe);
+
+        if("ResizeObserver" in window) {
+            const observer=new ResizeObserver(resizeGlobe);
+            observer.observe(container);
+        }
+
+        resizeGlobe();
+
+    } catch(error) {
+        console.error("Globe could not load:",error);
+        globeLoading.classList.add("hidden");
+        worldError.classList.add("visible");
+    }
+}
+
+createArchiveGlobe();
+
+</script>
+</body>
+</html>
